@@ -2,18 +2,18 @@
 
 **Link:** https://portswigger.net/web-security/prototype-pollution
 
-## Come funziona
-Spiegazione con parole tue, in poche righe.
+## How it works
+Explain it in your own words, in a few lines.
 
-## Come individuarla
-Segnali, parametri sospetti, payload di test.
+## How to spot it
+Signals, suspicious parameters, test payloads.
 
-## Payload utili
+## Useful payloads
 ```
 ```
 
-## Lab completati
-| Lab | Livello | Data | Note |
+## Labs completed
+| Lab | Level | Date | Notes |
 |---|---|---|---|
 | | Apprentice | | |
 
