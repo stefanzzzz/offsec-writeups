@@ -1,5 +1,12 @@
 # Hack The Box
+Only **retired** machines: writeups of active boxes violate Hack The Box's terms.
 
-Solo macchine **retired**: i writeup di macchine attive violano i termini di Hack The Box.
+| | |
+| --- | --- |
+| Platform | Hack The Box |
+| Difficulty | |
+| OS | |
+| Link | |
+| Date | YYYY-MM-DD |
+| Time spent | ~ h |
 
-Per ogni nuova macchina: copia la cartella `_template` e rinominala, ad esempio `01-nome-macchina`.

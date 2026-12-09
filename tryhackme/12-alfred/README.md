@@ -1,43 +1,46 @@
-# Alfred
+# <Machine Name>
 
-| | |
-|---|---|
-| **Piattaforma** | TryHackMe |
-| **Difficoltà** | Easy |
-| **Link** | https://tryhackme.com/room/alfred |
-| **Fase del piano** | 2.2 CTF medie I |
-| **Data** | YYYY-MM-DD |
-| **Tempo impiegato** | ~ h |
+| Field | Value |
+| --- | --- |
+| Platform | TryHackMe |
+| Difficulty | Easy |
+| Link | <room url> |
+| Plan phase | 1.2 Easy CTFs I |
+| Date | YYYY-MM-DD |
+| Time spent | ~ h |
 
-## Sommario
-In 2-3 righe: com'è fatta la macchina e qual è la catena di attacco.
+## Summary
+2-3 lines: what the box looks like and the full attack chain.
 
-## Ricognizione
+## Recon
 ```bash
 nmap -sC -sV -oN nmap/initial <IP>
 nmap -p- --min-rate 5000 -oN nmap/allports <IP>
 ```
-Porte e servizi trovati:
--
+**Open ports & services:**
 
-## Enumerazione
-Cosa hai controllato e cosa hai trovato (directory, utenti, versioni vulnerabili).
+| Port | Service | Version | Notes |
+| --- | --- | --- | --- |
+| | | | |
 
-## Accesso iniziale
-Vulnerabilità sfruttata, come l'hai individuata e i passaggi per ottenere la shell.
+## Enumeration
+What you checked and what you found (directories, users, vulnerable versions).
 
-## Privilege escalation
-Come sei passato a root / SYSTEM.
+## Initial Access (Foothold)
+The vulnerability exploited, how you spotted it, and the steps to get a shell.
 
-## Flag
-Non pubblicare le flag in chiaro: scrivi solo dove le hai trovate.
+## Privilege Escalation
+How you went from low-priv user to root / SYSTEM.
+
+## Flags
+Don't paste flags in cleartext — just note where you found them.
 - [ ] user
 - [ ] root
 
-## Cosa ho imparato
-- Tecnica o tool nuovo:
-- Errore da non ripetere:
-- Da aggiungere alle note di Obsidian:
+## Lessons Learned
+- New technique or tool:
+- Mistake to avoid next time:
+- Add to Obsidian notes:
 
-## Riferimenti
+## References
 -

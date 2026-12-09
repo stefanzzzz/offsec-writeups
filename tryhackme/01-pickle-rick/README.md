@@ -1,52 +1,51 @@
 # Pickle Rick
 
-|                     |                                       |
-| ------------------- | ------------------------------------- |
-| **Piattaforma**     | TryHackMe                             |
-| **Difficoltà**      | Easy                                  |
-| **Link**            | https://tryhackme.com/room/picklerick |
-| **Fase del piano**  | 1.2 CTF facili I                      |
-| **Data**            | 2026-12-09                            |
-| **Tempo impiegato** | 5m                                    |
+- **Platform:** TryHackMe
+- **Difficulty:** Easy
+- **Link:** https://tryhackme.com/room/picklerick
+- **Plan phase:** 1.2 Easy CTFs I
+- **Date:** 2026-12-09
+- **Time spent:** 5min
 
-## Sommario
-Macchina Linux con web server sulla porta 80. Il sito espone username nel codice sorgente e password in robots.txt; da un pannello di login si ottiene esecuzione comandi, e un sudo mal configurato (NOPASSWD: ALL) porta a root. Tre ingredienti recuperati.
+## Summary
+Linux box with a web server on port 80. The homepage source leaks a username and robots.txt leaks the password. A login panel gives command execution on the server, and a misconfigured sudo (NOPASSWD: ALL) leads to root. Three ingredients recovered.
 
-## Ricognizione
+## Recon
+
 ```bash
 nmap -sC -sV -oN nmap/initial <IP>
-nmap -p- --min-rate 5000 -oN nmap/allports <IP>
 ```
-Porte e servizi trovati:
-- 22/tcp  SSH   OpenSSH
-- 80/tcp  HTTP  Apache httpd
-Via d'ingresso: il web (porta 80).
 
-## Enumerazione
-- Codice sorgente della home (Ctrl+U) → commento HTML con Username: R1ckRul3s
-- /robots.txt → stringa usata come password: Wubbalubbadubdub
-- gobuster → pagina nascosta login.php
-- Comando: gobuster dir -u http://IP -w /usr/share/wordlists/dirb/common.txt -x php
+**Open ports & services:**
 
-## Accesso iniziale
-Login su login.php con R1ckRul3s + Wubbalubbadubdub da robots.txt.
-Il pannello "Commands" esegue comandi lato server (command execution).
-`cat` era filtrato → aggirato con `less`.
-Elenco file con `ls -la`, primo ingrediente letto con `less <file>`.
+| Port | Service | Version | Notes |
+| --- | --- | --- | --- |
+| 22 | SSH | OpenSSH | No creds |
+| 80 | HTTP | Apache | Entry point |
 
-## Privilege escalation
-`sudo -l` → l'utente può eseguire QUALSIASI comando come root senza password (NOPASSWD: ALL).
-Lettura del terzo ingrediente: `sudo less /root/3rd.txt`.
+## Enumeration
+- Page source (Ctrl+U) → HTML comment with `Username: R1ckRul3s`
+- `/robots.txt` → string used as the password
+- `gobuster` → hidden page `login.php`
 
-## Flag
-Non pubblicare le flag in chiaro: scrivi solo dove le hai trovate.
-- [x] user
-- [x] root
+```bash
+gobuster dir -u http://<IP> -w /usr/share/wordlists/dirb/common.txt -x php
+```
 
-## Cosa ho imparato
-- Tecnica o tool nuovo: command execution via pannello web; aggirare un comando filtrato (cat → less).
-- Errore da non ripetere: all'inizio non avevo guardato robots.txt, dove c'era la password.
-- Da aggiungere alle note di Obsidian: `sudo -l` come primo check di privilege escalation.
+## Initial Access (Foothold)
+Logged in to `login.php` with R1ckRul3s + the password from robots.txt. The "Commands" panel runs commands server-side (command execution). `cat` was filtered, bypassed with `less`. Listed files with `ls -la`, read the first ingredient with `less`.
 
-## Riferimenti
+## Privilege Escalation
+`sudo -l` showed the user can run any command as root without a password (NOPASSWD: ALL). Read the third ingredient with `sudo less /root/3rd.txt`.
+
+## Flags
+- [x] user → found via web shell / in /home/rick (2nd ingredient)
+- [x] root → found in /root/ via sudo
+
+## Lessons Learned
+- New technique or tool: command execution via a web panel; bypassing a filtered command (cat → less).
+- Mistake to avoid next time: I didn't check robots.txt first, where the password was.
+- Add to Obsidian notes: `sudo -l` as the first privilege-escalation check.
+
+## References
 - https://tryhackme.com/room/picklerick
