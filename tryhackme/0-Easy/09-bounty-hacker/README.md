@@ -1,13 +1,13 @@
 # Bounty Hacker
 
-| Field | Value |
-| --- | --- |
-| Platform | TryHackMe |
-| Difficulty | Easy |
-| Link | https://tryhackme.com/room/cowboyhacker |
-| Plan phase | 1.3 Easy CTFs II |
-| Date | 2026-12-14 |
-| Time spent | ~1 h |
+| Field      | Value                                   |
+| ---------- | --------------------------------------- |
+| Platform   | TryHackMe                               |
+| Difficulty | Easy                                    |
+| Link       | https://tryhackme.com/room/cowboyhacker |
+| Plan phase | 1.3 Easy CTFs II                        |
+| Date       | 2026-12-14                              |
+| Time spent | 20 min                                  |
 
 ## Summary
 Anonymous FTP leaks a task list (revealing the username `lin`) and a password
