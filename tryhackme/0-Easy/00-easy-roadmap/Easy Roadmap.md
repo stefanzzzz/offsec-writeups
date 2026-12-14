@@ -13,10 +13,10 @@ Do the **core**, then move to **Medium**. Don't grind every easy box (diminishin
 
 ## Phase 1 — Linux + Web fundamentals
 *Theory first: Pentesting Fundamentals, Network Services / Network Services 2, Intermediate Nmap*
-- [ ] Vulnversity — file upload bypass
-- [ ] Kenobi — ProFTPD, NFS, SUID
-- [ ] Agent Sudo — FTP, stego, sudo
-- [ ] Bounty Hacker — FTP, hydra, sudo
+- [x] Vulnversity — file upload bypass
+- [x] Kenobi — ProFTPD, NFS, SUID
+- [x] Agent Sudo — FTP, stego, sudo
+- [x] Bounty Hacker — FTP, hydra, sudo
 - [ ] Overpass — web auth flaw, cron privesc
 - [ ] LazyAdmin — CMS exploit, sudo
 - [ ] Ignite — CMS CVE
